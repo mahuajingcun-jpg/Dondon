@@ -58,6 +58,13 @@
   const targetScore = 15;
   const basket = document.getElementById('basket');
   let basketX = window.innerWidth / 2;
+
+  // アップロードされた3枚の画像ファイル名
+  const imageList = [
+    'S__16072708.jpg',
+    'S__16072709.jpg',
+    'S__16072710.jpg'
+  ];
   
   // カゴの初期位置
   basket.style.left = basketX + 'px';
@@ -76,7 +83,10 @@
     if (score >= targetScore) return;
 
     const item = document.createElement('img');
-    item.src = 'S__16064520.jpg'; // アップロードした写真のファイル名
+    
+    // 3枚の写真からランダムに1枚選択
+    const randomImage = imageList[Math.floor(Math.random() * imageList.length)];
+    item.src = randomImage;
     item.className = 'falling-item';
     
     let itemX = Math.random() * (window.innerWidth - 80) + 40;
